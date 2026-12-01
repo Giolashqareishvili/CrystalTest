@@ -273,33 +273,33 @@
 #   current = next_row
 
 # #9 დავალება
-# while True:
-#   text = input("შეიყვანე ტექსტი: ").strip()
-#   if text:
-#     break
-#   print("ცარიელი ტექსტი არ შეიძლება, შეიყვანე რამე")
-#
-# words = []
-# for part in text.lower().split():
-#   clean_word = "".join(ch for ch in part if ch.isalnum())
-#   if clean_word:
-#     words.append(clean_word)
-#
-# counts = {}
-# for w in words:
-#   counts[w] = counts.get(w, 0) + 1
-#
-# max_count = max(counts.values())
-# most_common = [w for w, c in counts.items() if c == max_count]
-#
-# if len(most_common) == 1:
-#   print(f"ყველაზე ხშირი სიტყვაა: '{most_common[0]}' (გამეორდა {max_count}-ჯერ)")
-# else:
-#   joined = ", ".join(f"'{w}'" for w in most_common)
-#   print(
-#       f"ყველაზე ხშირი სიტყვებია (თანაბარი რაოდენობით): {joined} (თითოეული"
-#       f" {max_count}-ჯერ)"
-#   )
+while True:
+  text = input("შეიყვანე ტექსტი: ").strip()
+  if text:
+    break
+  print("ცარიელი ტექსტი არ შეიძლება, შეიყვანე რამე")
+
+words = []
+for part in text.lower().split():
+  clean_word = "".join(ch for ch in part if ch.isalnum())
+  if clean_word:
+    words.append(clean_word)
+
+counts = {}
+for w in words:
+  counts[w] = counts.get(w, 0) + 1
+
+max_count = max(counts.values())
+most_common = [w for w, c in counts.items() if c == max_count]
+
+if len(most_common) == 1:
+  print(f"ყველაზე ხშირი სიტყვაა: '{most_common[0]}' (გამეორდა {max_count}-ჯერ)")
+else:
+  joined = ", ".join(f"'{w}'" for w in most_common)
+  print(
+      f"ყველაზე ხშირი სიტყვებია (თანაბარი რაოდენობით): {joined} (თითოეული"
+      f" {max_count}-ჯერ)"
+  )
 
 #10 დავალება
 #
