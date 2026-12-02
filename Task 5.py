@@ -69,7 +69,7 @@
 # for idx, item in enumerate(all_combinations, start=1):
 #   print(f"{idx}. {item}")
 
-#6
+#6 დავალება
 # from datetime import date
 #
 #
@@ -144,3 +144,4 @@
 #   if attempt == target_password:
 #     print("პაროლი სწორია, საცავი გახსნილია")
 #     break
+
