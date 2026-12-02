@@ -27,23 +27,20 @@
 # print("მომდევნო კვირის პირველი სამშაბათი:", next_week_tuesday)
 
 #3   (შვედეთში 1712 წელი იყო 30 თებერვლით :D )
-# def get_year():
-#   while True:
-#     val = input("შეიყვანე წელი: ").strip()
-#     if val.isdigit() and int(val) > 0:
-#       return int(val)
-#     elif val.isalpha():
-#       print("შენ შემოიტანე ასოები, არასწორია! შეიყვანე მხოლოდ წელი (რიცხვი).")
-#     else:
-#       print("არასწორია! შეიყვანე დადებითი მთელი წელი (მაგ., 2024 ან 2026).")
+# from datetime import date
 #
 #
-# def is_leap_year(year):
-#   return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+# def is_leap_year_by_feb29(year):
+#   try:
+#     date(year, 2, 29)
+#     return True
+#   except ValueError:
+#     return False
 #
 #
-# year = get_year()
-# if is_leap_year(year):
+# year = int(input("შეიყვანე წელი: "))
+#
+# if is_leap_year_by_feb29(year):
 #   print(f"{year} წელი არის ნაკიანი.")
 # else:
 #   print(f"{year} წელი არ არის ნაკიანი.")
@@ -58,3 +55,92 @@
 #   print(f"{idx}. {combo}")
 #
 # print(f"სულ კომბინაციების რაოდენობა: {len(comb_list)}")
+
+#5
+# from itertools import combinations
+#
+# word = "XYZ"
+# all_combinations = []
+#
+# for length in range(1, len(word) + 1):
+#   for combo in combinations(word, length):
+#     all_combinations.append("".join(combo))
+#
+# for idx, item in enumerate(all_combinations, start=1):
+#   print(f"{idx}. {item}")
+
+#6
+# from datetime import date
+#
+#
+# def days_until_birthday(birth_date, today=None):
+#   if today is None:
+#     today = date.today()
+#
+#
+#   try:
+#     next_bday = date(today.year, birth_date.month, birth_date.day)
+#   except ValueError:
+#     next_bday = date(today.year, 2, 28)
+#
+#
+#   if next_bday < today:
+#     try:
+#       next_bday = date(today.year + 1, birth_date.month, birth_date.day)
+#     except ValueError:
+#       next_bday = date(today.year + 1, 2, 28)
+#
+#   return (next_bday - today).days
+#
+#
+# def get_birthday_from_user():
+#   while True:
+#     raw = input("შეიყვანე დაბადების თარიღი (YYYY-MM-DD): ").strip()
+#     try:
+#       year, month, day = map(int, raw.split("-"))
+#       bday = date(year, month, day)
+#       if bday > date.today():
+#         print("დაბადების თარიღი მომავალში ვერ იქნება! სცადე თავიდან.")
+#         continue
+#       return bday
+#     except ValueError:
+#       print("არასწორი ფორმატი ან თარიღი! გამოიყენე ფორმატი YYYY-MM-DD (მაგ., 2000-12-10).")
+#
+#
+#
+# user_birthday = get_birthday_from_user()
+# days_left = days_until_birthday(user_birthday)
+#
+# if days_left == 0:
+#   print("გილოცავ! დაბადების დღე დღეს გაქვს!")
+# else:
+#   print(f"შემდეგ დაბადების დღემდე დარჩენილია {days_left} დღე.")
+#
+#
+# sample_birthday = date(2000, 12, 10)
+# print(
+#     f"მაგალითი ({sample_birthday}) — დარჩენილია"
+#     f" {days_until_birthday(sample_birthday)} დღე."
+# )
+
+# #7
+# from itertools import product
+# import random
+#
+# digits = "123456"
+#
+#
+# target_password = "".join(random.choices(digits, k=4))
+# print(f"(სატესტოდ — ჩაფიქრებული პაროლი: {target_password})")
+#
+# attempts = 0
+#
+#
+# for combo in product(digits, repeat=4):
+#   attempt = "".join(combo)
+#   attempts += 1
+#   print(f"ცდა #{attempts}: {attempt}")
+#
+#   if attempt == target_password:
+#     print("პაროლი სწორია, საცავი გახსნილია")
+#     break
