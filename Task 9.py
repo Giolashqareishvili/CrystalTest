@@ -1,4 +1,4 @@
-#1
+#1 დავალება
 
 # class Character:
 #     beats = ""
